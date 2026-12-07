@@ -1,0 +1,13 @@
+name: agnustech-lp
+services:
+  agnustech_lp:
+    image: caddy:2
+    container_name: agnustech_lp
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/caddy:ro
+    networks: [infra]
+
+networks:
+  infra:
+    external: true
