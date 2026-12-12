@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Demonstração do OdonTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<!-- Ícones (estilo Lucide) usados na demonstração -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dollar" viewBox="0 0 24 24">
+      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24">
+      <path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+      <path d="M8 15a6 6 0 0 0 12 0v-3" />
+      <circle cx="20" cy="10" r="2" />
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <path
+        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+    </symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24">
+      <path d="m22 7-8.5 8.5-5-5L2 17" />
+      <path d="M16 7h6v6" />
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20" />
+    </symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24">
+      <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+      <path d="M22 12A10 10 0 0 0 12 2v10z" />
+    </symbol>
+    <symbol id="i-case" viewBox="0 0 24 24">
+      <rect x="2" y="7" width="20" height="14" rx="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </symbol>
+    <symbol id="i-userplus" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M19 8v6M22 11h-6" />
+    </symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="1" />
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="12" cy="19" r="1" />
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+    </symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24">
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <path
+        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01" />
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path
+        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" />
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="m12 19-7-7 7-7M19 12H5" />
+    </symbol>
+    <symbol id="i-fileplus" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15h6" />
+    </symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+    </symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6" />
+    </symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 24 24">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+    </symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18M15 3v18" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M20 21a8 8 0 0 0-16 0" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="9" rx="1" />
+      <rect x="14" y="3" width="7" height="5" rx="1" />
+      <rect x="14" y="12" width="7" height="9" rx="1" />
+      <rect x="3" y="16" width="7" height="5" rx="1" />
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24">
+      <path d="M12 20h9" />
+      <path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </symbol>
+    <symbol id="i-calcheck" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18m-12 6 2 2 4-4" />
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3" />
+      <path d="M12 9v4M12 17h.01" />
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+    </symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+    </symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24">
+      <path
+        d="M7 3c-2.5 0-4 1.8-4 4.5 0 2.4 1 4 1.6 6 .5 1.8.8 7.5 2.6 7.5 1.4 0 1.5-3 2-5 .3-1.2 1-1.5 1.8-1.5s1.5.3 1.8 1.5c.5 2 .6 5 2 5 1.8 0 2.1-5.7 2.6-7.5.6-2 1.6-3.6 1.6-6C21 4.8 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z" />
+    </symbol>
+  </defs>
+</svg>
+
+  <div class="app-viewport" id="appViewport">
+    <div class="app" id="app" aria-label="Demonstração interativa do sistema OdonTech com dados fictícios">
+
+      <!-- Menu lateral -->
+      <aside class="app-side">
+        <div class="app-brand">
+          <svg class="ic ic-tooth" aria-hidden="true">
+            <use href="#i-tooth" />
+          </svg>
+          <strong>odontech</strong>
+          <span>Gestão odontológica</span>
+        </div>
+        <nav class="app-nav">
+          <button type="button" data-go="inicio" class="on"><svg class="ic">
+              <use href="#i-grid" />
+            </svg>Início</button>
+          <button type="button" data-go="agenda"><svg class="ic">
+              <use href="#i-cal" />
+            </svg>Agenda</button>
+          <button type="button" data-go="financeiro"><svg class="ic">
+              <use href="#i-dollar" />
+            </svg>Financeiro</button>
+          <button type="button" data-go="pacientes"><svg class="ic">
+              <use href="#i-users" />
+            </svg>Pacientes</button>
+          <button type="button" data-go="profissionais"><svg class="ic">
+              <use href="#i-steth" />
+            </svg>Profissionais</button>
+          <button type="button" tabindex="-1"><svg class="ic">
+              <use href="#i-gear" />
+            </svg>Configurações</button>
+          <button type="button" tabindex="-1"><svg class="ic">
+              <use href="#i-user" />
+            </svg>Meu perfil</button>
+          <button type="button" tabindex="-1" class="out"><svg class="ic">
+              <use href="#i-logout" />
+            </svg>Sair do Sistema</button>
+        </nav>
+        <div class="app-me">
+          <span class="av">H</span>
+          <span><strong>Helena Duarte</strong>Clínica Sorriso Vivo</span>
+        </div>
+      </aside>
+
+      <div class="app-main">
+
+        <!-- INÍCIO (dashboard) -->
+        <section class="scr scr-inicio is-on" data-screen="inicio">
+          <header class="db-head">
+            <div>
+              <h4>Boa tarde, Helena</h4>
+              <p>quarta-feira, 30 de setembro</p>
+            </div>
+            <span class="db-refresh"><svg class="ic xs">
+                <use href="#i-refresh" />
+              </svg>Atualizado às 14:32</span>
+          </header>
+
+          <div class="db-alerta">
+            <svg class="ic sm">
+              <use href="#i-alert" />
+            </svg>
+            <span>1 agendamento de amanhã ainda não foi confirmado.</span>
+            <b>Ver lista</b>
+          </div>
+
+          <div class="db-kpis">
+            <div class="panel db-kpi">
+              <span class="db-kpi-label"><svg class="ic sm">
+                  <use href="#i-calcheck" />
+                </svg>Agendamentos hoje</span>
+              <strong>3</strong>
+              <small>1 a confirmar · 1 em atendimento · 1 atendido</small>
+            </div>
+            <div class="panel db-kpi">
+              <span class="db-kpi-label"><svg class="ic sm">
+                  <use href="#i-users" />
+                </svg>Pacientes</span>
+              <strong>128</strong>
+              <small>+6 este mês · 9 no mês anterior</small>
+            </div>
+            <div class="panel db-kpi">
+              <span class="db-kpi-label"><svg class="ic sm">
+                  <use href="#i-trend" />
+                </svg>Recebido no mês</span>
+              <strong>R$ 16.980,00</strong>
+              <small class="db-up">↑ +12,4% vs. mês anterior</small>
+            </div>
+            <div class="panel db-kpi">
+              <span class="db-kpi-label"><svg class="ic sm">
+                  <use href="#i-wallet" />
+                </svg>A receber em 30 dias</span>
+              <strong>R$ 3.240,00</strong>
+            </div>
+          </div>
+
+          <div class="db-grid">
+            <div class="panel db-bloco">
+              <div class="db-bloco-head">
+                <h5><svg class="ic sm">
+                    <use href="#i-cal" />
+                  </svg>Agenda de hoje</h5>
+                <span class="db-link" data-go="agenda" role="button" tabindex="0">Abrir agenda</span>
+              </div>
+              <div class="db-proximo">
+                <div class="db-proximo-hora"><small>Próximo</small><strong>15:30</strong></div>
+                <div class="db-proximo-info">
+                  <strong>Fernanda Lopes</strong>
+                  <span>com Dra. Lívia Amaral · até 16:00</span>
+                </div>
+                <span class="btn-app btn-app-sm">Ver agendamento</span>
+              </div>
+              <ul class="db-lista">
+                <li class="passou"><span class="db-hora">08:30–09:00</span><span class="db-quem"><strong>João
+                      Pedro Vasconcelos</strong><small>Dr. Rafael Quintino</small></span><span
+                    class="ag-chip st-atendido">Atendido</span></li>
+                <li class="passou"><span class="db-hora">10:00–11:00</span><span
+                    class="db-quem"><strong>Mariana Souza Rocha</strong><small>Dra. Helena
+                      Duarte</small></span><span class="ag-chip st-atendimento">Em atendimento</span></li>
+                <li><span class="db-hora">15:30–16:00</span><span class="db-quem"><strong>Fernanda
+                      Lopes</strong><small>Dra. Lívia Amaral</small></span><span
+                    class="ag-chip st-confirmar">A confirmar</span></li>
+              </ul>
+            </div>
+
+            <div class="panel db-bloco">
+              <div class="db-bloco-head">
+                <h5><svg class="ic sm">
+                    <use href="#i-cal" />
+                  </svg>Próximos 7 dias</h5>
+              </div>
+              <div class="db-chart">
+                <span style="--h:40%"><b>2</b><i></i>qui<small>01/10</small></span>
+                <span style="--h:0%"><b>0</b><i></i>sex<small>02/10</small></span>
+                <span style="--h:0%"><b>0</b><i></i>sáb<small>03/10</small></span>
+                <span style="--h:0%"><b>0</b><i></i>dom<small>04/10</small></span>
+                <span style="--h:100%"><b>5</b><i></i>seg<small>05/10</small></span>
+                <span style="--h:80%"><b>4</b><i></i>ter<small>06/10</small></span>
+                <span style="--h:60%"><b>3</b><i></i>qua<small>07/10</small></span>
+              </div>
+              <div class="db-confirmar">
+                <h6>Confirmar para amanhã</h6>
+                <div class="db-linha"><span class="db-quem"><strong>09:00 · Roberto
+                      Takeda</strong><small>Dra. Helena Duarte</small></span><span class="db-acts"><i><svg
+                        class="ic xs">
+                        <use href="#i-phone" />
+                      </svg></i><i class="wa"><svg class="ic xs">
+                        <use href="#i-msg" />
+                      </svg></i></span><span class="db-btn-sm"><svg class="ic xs">
+                      <use href="#i-check" />
+                    </svg>Confirmar</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AGENDA -->
+        <section class="scr scr-agenda" data-screen="agenda" id="agenda">
+          <header class="ag-head">
+            <div class="ag-title" id="agTitle"></div>
+            <div class="ag-nav">
+              <button type="button" class="ag-ib" data-ag="prev" aria-label="Período anterior"><svg
+                  class="ic sm">
+                  <use href="#i-chev-l" />
+                </svg></button>
+              <button type="button" class="ag-btn" data-ag="today">Hoje</button>
+              <button type="button" class="ag-ib" data-ag="next" aria-label="Próximo período"><svg
+                  class="ic sm">
+                  <use href="#i-chev-r" />
+                </svg></button>
+            </div>
+            <div class="ag-views" role="group" aria-label="Visualização da agenda">
+              <button type="button" data-view="grade"><svg class="ic sm">
+                  <use href="#i-columns" />
+                </svg>Grade</button>
+              <button type="button" data-view="lista"><svg class="ic sm">
+                  <use href="#i-list" />
+                </svg>Lista</button>
+            </div>
+            <button type="button" class="btn-app" data-ag="new"><svg class="ic sm">
+                <use href="#i-plus" />
+              </svg>Novo Agendamento</button>
+          </header>
+          <div class="ag-body" id="agBody">
+            <aside class="ag-left">
+              <select class="ag-input" id="agPro" aria-label="Filtrar por profissional">
+                <option value="">Todos os profissionais</option>
+                <option value="helena">Dra. Helena Duarte</option>
+                <option value="rafael">Dr. Rafael Quintino</option>
+                <option value="livia">Dra. Lívia Amaral</option>
+              </select>
+              <div class="panel ag-side">
+                <div class="ag-cal" id="agCal"></div>
+                <div class="ag-sum" id="agSum"></div>
+              </div>
+            </aside>
+            <div class="panel ag-main" id="agMain"></div>
+            <div class="ag-drawer-col">
+              <aside class="panel ag-drawer" id="agDrawer"></aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINANCEIRO -->
+        <section class="scr" data-screen="financeiro">
+          <header class="scr-head">
+            <div>
+              <h4>Dashboard Financeiro</h4>
+              <p>Acompanhe a saúde financeira da sua clínica em 2026</p>
+            </div>
+            <div class="scr-tools">
+              <span class="fake-input">Setembro <svg class="ic sm">
+                  <use href="#i-cal" />
+                </svg></span>
+              <span class="btn-app"><svg class="ic sm">
+                  <use href="#i-cal" />
+                </svg>Exportar</span>
+            </div>
+          </header>
+
+          <div class="kpis">
+            <div class="kpi k-green">
+              <div class="kpi-top"><span class="kpi-ic"><svg class="ic">
+                    <use href="#i-trend" />
+                  </svg></span><em>Entradas</em></div>
+              <span class="kpi-label">Receita total</span>
+              <strong>R$ 18.640,00</strong>
+            </div>
+            <div class="kpi k-teal">
+              <div class="kpi-top"><span class="kpi-ic"><svg class="ic">
+                    <use href="#i-dollar" />
+                  </svg></span><em>41 pagos</em></div>
+              <span class="kpi-label">Valor recebido</span>
+              <strong>R$ 16.980,00</strong>
+            </div>
+            <div class="kpi k-amber">
+              <div class="kpi-top"><span class="kpi-ic"><svg class="ic">
+                    <use href="#i-card" />
+                  </svg></span><em>5 pendentes</em></div>
+              <span class="kpi-label">Valor pendente</span>
+              <strong>R$ 1.660,00</strong>
+            </div>
+          </div>
+
+          <div class="fin-row">
+            <div class="panel">
+              <h5><svg class="ic sm">
+                  <use href="#i-pie" />
+                </svg>Formas de Pagamento</h5>
+              <div class="bar-item">
+                <div><span>PIX</span><span>R$ 9.320,00 (50.0%)</span></div><i
+                  style="--w:50%;--c:#0c7fc0"></i>
+              </div>
+              <div class="bar-item">
+                <div><span>Crédito</span><span>R$ 5.220,00 (28.0%)</span></div><i
+                  style="--w:28%;--c:#1f9a6b"></i>
+              </div>
+              <div class="bar-item">
+                <div><span>Débito</span><span>R$ 2.610,00 (14.0%)</span></div><i
+                  style="--w:14%;--c:#d9771c"></i>
+              </div>
+              <div class="bar-item">
+                <div><span>Dinheiro</span><span>R$ 1.490,00 (8.0%)</span></div><i
+                  style="--w:8%;--c:#d9771c"></i>
+              </div>
+            </div>
+            <div class="panel">
+              <h5><svg class="ic sm">
+                  <use href="#i-case" />
+                </svg>Receita por Profissional</h5>
+              <div class="pro-row"><span class="av">H</span><span><strong>Helena Duarte</strong>Profissional
+                  da saúde</span><span class="pro-v">R$ 9.880,00<small>+ 53.0%</small></span></div>
+              <div class="pro-row"><span class="av">R</span><span><strong>Rafael
+                    Quintino</strong>Profissional da saúde</span><span class="pro-v">R$ 5.960,00<small>+
+                    32.0%</small></span></div>
+              <div class="pro-row"><span class="av">L</span><span><strong>Lívia Amaral</strong>Profissional
+                  da saúde</span><span class="pro-v">R$ 2.800,00<small>+ 15.0%</small></span></div>
+            </div>
+          </div>
+
+          <div class="panel cat-panel">
+            <h5><svg class="ic sm">
+                <use href="#i-cal" />
+              </svg>Distribuição por Categorias de Atendimento</h5>
+            <div class="cats">
+              <div class="cat"><span>Procedimento</span><strong>R$ 14.290,00</strong><em>76.7%</em></div>
+              <div class="cat"><span>Consulta</span><strong>R$ 4.350,00</strong><em>23.3%</em></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PACIENTES -->
+        <section class="scr" data-screen="pacientes">
+          <header class="scr-head">
+            <div>
+              <h4>Pacientes</h4>
+              <p>Gerencie os cadastros dos seus pacientes</p>
+            </div>
+            <span class="btn-app"><svg class="ic sm">
+                <use href="#i-userplus" />
+              </svg>Novo Paciente</span>
+          </header>
+          <div class="panel table-panel">
+            <label class="search">
+              <svg class="ic sm">
+                <use href="#i-search" />
+              </svg>
+              <input type="search" id="patientSearch" placeholder="Buscar por nome..."
+                aria-label="Buscar paciente (demonstração)">
+            </label>
+            <table class="tbl" id="patientTable">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Contato</th>
+                  <th>CPF</th>
+                  <th>Convênio</th>
+                  <th class="r">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mariana Souza Rocha</strong></td>
+                  <td>(11) 98472-3316<small>mariana.rocha@email.com</small></td>
+                  <td>•••.482.117-••</td>
+                  <td><span class="chip">Particular</span></td>
+                  <td class="r"><button type="button" class="kebab" aria-label="Ações de Mariana"><svg
+                        class="ic">
+                        <use href="#i-dots" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td><strong>Carlos Eduardo Almeida</strong></td>
+                  <td>(11) 99185-0427<small>N/A</small></td>
+                  <td>•••.903.564-••</td>
+                  <td><span class="chip">Odonto Mais</span></td>
+                  <td class="r"><button type="button" class="kebab" aria-label="Ações de Carlos"><svg
+                        class="ic">
+                        <use href="#i-dots" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td><strong>Beatriz Nogueira Lima</strong></td>
+                  <td>(11) 97730-6152<small>bia.nlima@email.com</small></td>
+                  <td>•••.215.890-••</td>
+                  <td><span class="chip">Particular</span></td>
+                  <td class="r"><button type="button" class="kebab" aria-label="Ações de Beatriz"><svg
+                        class="ic">
+                        <use href="#i-dots" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td><strong>João Pedro Vasconcelos</strong></td>
+                  <td>(11) 98821-7743<small>N/A</small></td>
+                  <td>•••.667.031-••</td>
+                  <td><span class="chip">Bem Sorrir</span></td>
+                  <td class="r"><button type="button" class="kebab" aria-label="Ações de João Pedro"><svg
+                        class="ic">
+                        <use href="#i-dots" />
+                      </svg></button></td>
+                </tr>
+                <tr>
+                  <td><strong>Ana Clara Fontes</strong></td>
+                  <td>(11) 96604-2298<small>anaclara.f@email.com</small></td>
+                  <td>•••.378.452-••</td>
+                  <td><span class="chip">Particular</span></td>
+                  <td class="r"><button type="button" class="kebab" aria-label="Ações de Ana Clara"><svg
+                        class="ic">
+                        <use href="#i-dots" />
+                      </svg></button></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="tbl-empty" id="patientEmpty" hidden>Nenhum paciente com esse nome. Tente outra busca.
+            </p>
+            <div class="tbl-foot">
+              <span>Mostrando 1 a 5 de 128 pacientes</span>
+              <span class="pager"><b>Anterior</b><em>1 de 26</em><b>Próximo</b></span>
+            </div>
+          </div>
+
+          <!-- Menu de ações do paciente -->
+          <div class="menu" id="actionMenu" role="menu" hidden>
+            <button type="button" role="menuitem" data-act="prontuario"><svg class="ic sm">
+                <use href="#i-file" />
+              </svg>Prontuário</button>
+            <button type="button" role="menuitem" data-act="anamnese"><svg class="ic sm">
+                <use href="#i-clip" />
+              </svg>Anamnese</button>
+            <button type="button" role="menuitem" data-act="link" class="hl"><svg class="ic sm">
+                <use href="#i-link" />
+              </svg>Link anamnese</button>
+            <button type="button" role="menuitem" data-act="financas"><svg class="ic sm">
+                <use href="#i-dollar" />
+              </svg>Finanças</button>
+            <button type="button" role="menuitem" data-act="editar"><svg class="ic sm">
+                <use href="#i-edit" />
+              </svg>Editar</button>
+            <button type="button" role="menuitem" data-act="excluir" class="danger"><svg class="ic sm">
+                <use href="#i-trash" />
+              </svg>Excluir</button>
+          </div>
+        </section>
+
+        <!-- PRONTUÁRIO -->
+        <section class="scr" data-screen="prontuario">
+          <span class="btn-back" data-go="pacientes" role="button" tabindex="0"><svg class="ic sm">
+              <use href="#i-back" />
+            </svg>Voltar para pacientes</span>
+          <header class="scr-head">
+            <div>
+              <h4>Prontuário - Mariana Souza Rocha</h4>
+              <p>Histórico clínico e documentos digitais do paciente</p>
+            </div>
+            <span class="btn-app"><svg class="ic sm">
+                <use href="#i-fileplus" />
+              </svg>Novo Atendimento</span>
+          </header>
+          <div class="panel patient-card">
+            <span class="av av-lg">M</span>
+            <div class="pc-info">
+              <strong>Mariana Souza Rocha <span class="chip">Particular</span></strong>
+              <dl>
+                <div>
+                  <dt>CPF</dt>
+                  <dd>•••.482.117-••</dd>
+                </div>
+                <div>
+                  <dt>Nascimento</dt>
+                  <dd>12/04/1988 (38 anos)</dd>
+                </div>
+                <div>
+                  <dt>Telefone</dt>
+                  <dd>(11) 98472-3316</dd>
+                </div>
+                <div>
+                  <dt>Profissão</dt>
+                  <dd>Arquiteta</dd>
+                </div>
+                <div>
+                  <dt>Sexo</dt>
+                  <dd>Feminino</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div class="tabs"><span class="on"><svg class="ic sm">
+                <use href="#i-pulse" />
+              </svg>Linha do Tempo</span><span><svg class="ic sm">
+                <use href="#i-file" />
+              </svg>Arquivos e Exames</span><span><svg class="ic sm">
+                <use href="#i-pen" />
+              </svg>Assinaturas <em class="tab-count">1</em></span></div>
+          <div class="tl">
+            <article class="tl-item">
+              <span class="tl-ic"><svg class="ic">
+                  <use href="#i-pulse" />
+                </svg></span>
+              <div class="tl-body">
+                <strong>Procedimento <span class="tag">Concluído</span></strong>
+                <span class="meta"><svg class="ic xs">
+                    <use href="#i-cal" />
+                  </svg>14/09/2026 <svg class="ic xs">
+                    <use href="#i-user" />
+                  </svg>Dra. Helena Duarte</span>
+                <span class="meta">Cadastrado por Juliana (secretária) em 14/09/2026 às 15:02</span><span
+                  class="meta"><b>Valor:</b> R$ 280,00</span>
+                <p>Restauração em resina composta, dente 36, face oclusal.</p>
+              </div>
+              <span class="btn-pay" role="button" tabindex="0" id="payBtn"><svg class="ic sm">
+                  <use href="#i-dollar" />
+                </svg>Registrar pagamento</span>
+            </article>
+            <article class="tl-item">
+              <span class="tl-ic"><svg class="ic">
+                  <use href="#i-pulse" />
+                </svg></span>
+              <div class="tl-body">
+                <strong>Consulta <span class="tag">Concluído</span> <span class="tag tag-paid">Pago via
+                    PIX</span></strong>
+                <span class="meta"><svg class="ic xs">
+                    <use href="#i-cal" />
+                  </svg>02/09/2026 <svg class="ic xs">
+                    <use href="#i-user" />
+                  </svg>Dra. Helena Duarte</span>
+                <p>Avaliação inicial. Indicada restauração no 36 e limpeza.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PROFISSIONAIS -->
+        <section class="scr" data-screen="profissionais">
+          <header class="scr-head">
+            <div>
+              <h4>Profissionais</h4>
+              <p>Gerencie os dentistas, profissionais e secretárias da clínica</p>
+            </div>
+            <div class="scr-tools">
+              <span class="btn-app btn-app-2"><svg class="ic sm">
+                  <use href="#i-clip" />
+                </svg>Nova Secretária</span>
+              <span class="btn-app"><svg class="ic sm">
+                  <use href="#i-userplus" />
+                </svg>Novo Profissional</span>
+            </div>
+          </header>
+          <div class="tabs"><span class="on"><svg class="ic sm">
+                <use href="#i-steth" />
+              </svg>Profissionais</span><span><svg class="ic sm">
+                <use href="#i-clip" />
+              </svg>Secretárias</span></div>
+          <div class="panel table-panel">
+            <label class="search">
+              <svg class="ic sm">
+                <use href="#i-search" />
+              </svg>
+              <span class="ph">Buscar por nome ou CRO...</span>
+            </label>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>CRO</th>
+                  <th class="r">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="with-ic"><svg class="ic sm">
+                        <use href="#i-steth" />
+                      </svg>Helena Duarte</strong></td>
+                  <td>helena@sorrisovivo.com.br</td>
+                  <td>SP 84213</td>
+                  <td class="r"><span class="kebab"><svg class="ic">
+                        <use href="#i-dots" />
+                      </svg></span></td>
+                </tr>
+                <tr>
+                  <td><strong class="with-ic"><svg class="ic sm">
+                        <use href="#i-steth" />
+                      </svg>Rafael Quintino</strong></td>
+                  <td>rafael@sorrisovivo.com.br</td>
+                  <td>SP 91507</td>
+                  <td class="r"><span class="kebab"><svg class="ic">
+                        <use href="#i-dots" />
+                      </svg></span></td>
+                </tr>
+                <tr>
+                  <td><strong class="with-ic"><svg class="ic sm">
+                        <use href="#i-steth" />
+                      </svg>Lívia Amaral</strong></td>
+                  <td>livia@sorrisovivo.com.br</td>
+                  <td>SP 102388</td>
+                  <td class="r"><span class="kebab"><svg class="ic">
+                        <use href="#i-dots" />
+                      </svg></span></td>
+                </tr>
+                <tr>
+                  <td><strong class="with-ic"><svg class="ic sm">
+                        <use href="#i-steth" />
+                      </svg>Thiago Ramos</strong></td>
+                  <td>thiago@sorrisovivo.com.br</td>
+                  <td>—</td>
+                  <td class="r"><span class="kebab"><svg class="ic">
+                        <use href="#i-dots" />
+                      </svg></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Aviso das ações -->
+        <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+  <script src="demo.js"></script>
+</body>
+</html>

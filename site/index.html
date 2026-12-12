@@ -165,24 +165,55 @@
           </div>
 
           <div class="case-shots">
-            <div class="shot-frame" id="panel-tour" role="tabpanel" aria-labelledby="tab-agenda" tabindex="0">
+            <div class="shot-frame">
               <div class="shot-bar" aria-hidden="true">
                 <i></i><i></i><i></i>
-                <span>sistema.odontech.app.br/<b id="tourPath">agenda</b></span>
+                <span>sistema.odontech.app.br/<b data-demo-path>dashboard</b></span>
               </div>
-              <div class="tour-img">
-                <img id="tourImg" src="assets/odontech/odt-agenda.png" width="2000" height="1280" loading="lazy"
-                     alt="Agenda semanal do OdonTech em lista, com consultas por dia, profissional e situação de cada atendimento">
+              <div class="demo" data-demo="demos/odontech/index.html" data-demo-title="Demonstração interativa do OdonTech, com dados fictícios">
+                <img src="demos/odontech/capa.jpg" width="2000" height="1280" loading="lazy"
+                     alt="Tela inicial do OdonTech com a agenda do dia, os pacientes e o recebido no mês">
+                <button type="button" class="demo-play">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+                  Explorar o OdonTech
+                </button>
               </div>
             </div>
-            <div class="tour-list" role="tablist" aria-label="Telas do OdonTech">
-              <button role="tab" id="tab-agenda" aria-controls="panel-tour" aria-selected="true" data-img="assets/odontech/odt-agenda.png" data-path="agenda" data-desc="Consultas por dia e por profissional, com a situação de cada uma." data-alt="Agenda semanal do OdonTech em lista, com consultas por dia, profissional e situação de cada atendimento">Agenda</button>
-              <button role="tab" id="tab-prontuario" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-img="assets/odontech/odt-prontuario.png" data-path="pacientes/prontuario" data-desc="Histórico do paciente em linha do tempo, com valor e quem registrou cada atendimento." data-alt="Prontuário de uma paciente no OdonTech, com linha do tempo de procedimentos, valores e quem registrou cada atendimento">Prontuário</button>
-              <button role="tab" id="tab-financeiro" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-img="assets/odontech/odt-financeiro.png" data-path="financeiro" data-desc="Recebido e pendente no mês, por forma de pagamento e por profissional." data-alt="Financeiro mensal do OdonTech com receita, valores recebidos e pendentes, formas de pagamento e receita por profissional">Financeiro</button>
-              <button role="tab" id="tab-pacientes" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-img="assets/odontech/odt-pacientes.png" data-path="pacientes" data-desc="Busca de pacientes e anamnese preenchida pelo próprio paciente no celular." data-alt="Lista de pacientes do OdonTech com busca e atalhos para prontuário, anamnese e financeiro">Pacientes</button>
-              <button role="tab" id="tab-profissionais" aria-controls="panel-tour" aria-selected="false" tabindex="-1" data-img="assets/odontech/odt-profissionais.png" data-path="profissionais" data-desc="Equipe com acessos separados: a secretária agenda e recebe, o dentista atende." data-alt="Cadastro da equipe no OdonTech com dentistas e secretárias, cada um com seu nível de acesso">Equipe</button>
+            <p class="demo-hint">Clique para navegar pelo sistema. Os dados são fictícios.</p>
+          </div>
+        </article>
+
+        <article class="case" aria-labelledby="case-juritech">
+          <div class="case-info">
+            <h3 id="case-juritech">JuriTech</h3>
+            <p class="case-desc">
+              Sistema de gestão para escritórios de advocacia. Junta clientes, agenda, atendimentos,
+              processos, prazos e honorários num lugar só, no lugar de planilha, caderno e WhatsApp.
+            </p>
+            <dl class="case-meta">
+              <div><dt>Para quem</dt><dd>Escritórios de advocacia e advogados autônomos</dd></div>
+              <div><dt>Formato</dt><dd>SaaS por assinatura, no navegador</dd></div>
+              <div><dt>Situação</dt><dd>Em produção</dd></div>
+            </dl>
+            <a class="case-link" href="https://juritech.agnustech.com.br/" target="_blank" rel="noopener">Visitar juritech.agnustech.com.br</a>
+          </div>
+
+          <div class="case-shots">
+            <div class="shot-frame">
+              <div class="shot-bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span>juridico.agnustech.com.br/<b data-demo-path></b></span>
+              </div>
+              <div class="demo" data-demo="demos/juritech/index.html" data-demo-title="Demonstração interativa do JuriTech, com dados fictícios">
+                <img src="demos/juritech/capa.jpg" width="2000" height="1280" loading="lazy"
+                     alt="Painel do JuriTech com a agenda de hoje, os prazos da semana e as cobranças vencidas">
+                <button type="button" class="demo-play">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+                  Explorar o JuriTech
+                </button>
+              </div>
             </div>
-            <p class="tour-caption" id="tourCaption" aria-live="polite">Consultas por dia e por profissional, com a situação de cada uma.</p>
+            <p class="demo-hint">Clique para navegar pelo sistema. Os dados são fictícios.</p>
           </div>
         </article>
 
@@ -232,8 +263,8 @@
         <div class="founder-text">
           <h2 id="founder-title">Quem atende é quem constrói</h2>
           <p class="founder-lead">
-            Sou o Pedro, fundador da Agnus. Escrevi o OdonTech linha por linha e sou eu quem
-            responde quando uma clínica pede um ajuste ou tem uma dúvida.
+            Sou o Pedro, fundador da Agnus. Escrevi o OdonTech e o JuriTech linha por linha e sou eu
+            quem responde quando um cliente pede um ajuste ou tem uma dúvida.
           </p>
           <p>
             Na Agnus não existe central de atendimento nem repasse de recado entre equipes. Você

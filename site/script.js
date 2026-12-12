@@ -29,57 +29,25 @@
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // Telas do OdonTech
-  const tabs = [...document.querySelectorAll('.tour-list [role="tab"]')];
-  const panel = document.getElementById('panel-tour');
-  const img = document.getElementById('tourImg');
-  const path = document.getElementById('tourPath');
-  const caption = document.getElementById('tourCaption');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Pré-carrega as telas para a troca ser imediata
-  tabs.forEach(t => { const i = new Image(); i.src = t.dataset.img; });
-
-  let swapTimer;
-  const select = (tab, focus) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-    });
-    panel.setAttribute('aria-labelledby', tab.id);
-    path.textContent = tab.dataset.path;
-    caption.textContent = tab.dataset.desc;
-    if (focus) {
-      tab.focus();
-      tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
-    }
-
-    clearTimeout(swapTimer);
-    const apply = () => {
-      img.src = tab.dataset.img;
-      img.alt = tab.dataset.alt;
-      img.classList.remove('is-swapping');
+  // Demonstrações dos projetos: a capa vira o sistema (demos/, num iframe) só quando a pessoa clica
+  document.querySelectorAll('[data-demo]').forEach(box => {
+    const path = box.closest('.shot-frame').querySelector('[data-demo-path]');
+    const hint = box.closest('.case-shots').querySelector('.demo-hint');
+    const open = () => {
+      if (box.classList.contains('is-live')) return;
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.demo;
+      frame.title = box.dataset.demoTitle;
+      box.replaceChildren(frame);
+      box.classList.add('is-live');
+      if (hint) hint.textContent = 'Use o menu da demonstração para navegar. Os dados são fictícios.';
+      frame.addEventListener('load', () => frame.focus(), { once: true });
+      // A demo avisa a página quando troca de tela, para a barra de endereço acompanhar
+      window.addEventListener('message', e => {
+        if (e.source === frame.contentWindow && e.data && e.data.demo === 'path') path.textContent = e.data.value;
+      });
     };
-    if (reduce.matches) return apply();
-    img.classList.add('is-swapping');
-    swapTimer = setTimeout(apply, 200);
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => {
-      if (tab.getAttribute('aria-selected') !== 'true') select(tab);
-    });
-    tab.addEventListener('keydown', e => {
-      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      let next;
-      if (step) next = tabs[(i + step + tabs.length) % tabs.length];
-      if (e.key === 'Home') next = tabs[0];
-      if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (!next) return;
-      e.preventDefault();
-      select(next, true);
-    });
+    box.addEventListener('click', open);
   });
 
   // Diagnóstico: monta a mensagem e abre o WhatsApp
