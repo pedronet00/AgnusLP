@@ -3,19 +3,85 @@
   const hero = document.querySelector('.hero');
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-loaded')));
 
-    // O símbolo do hero acompanha o ponteiro de leve
-  const mark = document.getElementById('heroMark');
+  // As telas do fundo do hero acompanham o ponteiro de leve
+  // (no máximo uma atualização por quadro, e sem medir o layout a cada movimento)
+  const shots = document.getElementById('heroShots');
   const finePointer = window.matchMedia('(pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let px = 0, py = 0, frame = 0;
+  const apply = () => {
+    frame = 0;
+    shots.style.transform = `translate(${px * -14}px, ${py * -10}px)`;
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(apply); };
   hero.addEventListener('pointermove', e => {
-    if (!finePointer.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = hero.getBoundingClientRect();
-    mark.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 2);
-    mark.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 2);
+    if (!finePointer.matches || reducedMotion.matches) return;
+    px = (e.clientX / window.innerWidth - .5) * 2;
+    py = (e.clientY / window.innerHeight - .5) * 2;
+    queue();
   });
-  hero.addEventListener('pointerleave', () => {
-    mark.style.setProperty('--mx', 0);
-    mark.style.setProperty('--my', 0);
-  });
+  hero.addEventListener('pointerleave', () => { px = py = 0; queue(); });
+
+  // Processo: a etapa que cruza a linha de leitura vira a ativa e troca a ilustração do palco.
+  // IntersectionObserver em vez de ouvir o scroll, para não pesar na rolagem.
+  const process = document.querySelector('.process');
+  if (process && 'IntersectionObserver' in window) {
+    const steps = [...process.querySelectorAll('.steps li')];
+    const arts = [...process.querySelectorAll('.art')];
+    const setStep = n => {
+      if (process.dataset.step === String(n)) return;
+      process.dataset.step = n;
+      steps.forEach((li, i) => li.classList.toggle('is-active', i === n - 1));
+      arts.forEach((art, i) => art.classList.toggle('is-active', i === n - 1));
+    };
+    // No celular o palco ocupa o topo, então a linha de leitura fica mais abaixo
+    const stacked = window.matchMedia('(max-width: 860px)').matches;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setStep(Number(e.target.dataset.step)); });
+    }, { rootMargin: stacked ? '-68% 0px -30% 0px' : '-49% 0px -49% 0px' });
+    steps.forEach(li => io.observe(li));
+    setStep(1);
+  }
+
+  // Carrossel de projetos: rolagem nativa com snap; o JS só cuida das setas, do contador e do cartão em foco
+  const track = document.querySelector('.case-track');
+  if (track) {
+    const slides = [...track.children];
+    const prev = document.querySelector('[data-carousel-prev]');
+    const next = document.querySelector('[data-carousel-next]');
+    const current = document.querySelector('[data-carousel-current]');
+    document.querySelector('[data-carousel-total]').textContent = String(slides.length).padStart(2, '0');
+    let index = 0;
+
+    const setIndex = i => {
+      index = i;
+      slides.forEach((s, j) => s.classList.toggle('is-current', j === i));
+      current.textContent = String(i + 1).padStart(2, '0');
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    const go = i => {
+      const target = slides[Math.max(0, Math.min(slides.length - 1, i))];
+      track.scrollTo({ left: target.offsetLeft - slides[0].offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
+    track.addEventListener('keydown', e => {
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+    });
+    // O cartão mais visível no trilho é o atual
+    const ratios = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => ratios.set(e.target, e.intersectionRatio));
+      let best = 0;
+      slides.forEach((s, j) => { if ((ratios.get(s) || 0) > (ratios.get(slides[best]) || 0)) best = j; });
+      if (best !== index) setIndex(best);
+    }, { root: track, threshold: [0, .25, .5, .75, 1] });
+    slides.forEach(s => io.observe(s));
+    setIndex(0);
+  }
 
   // Menu mobile
   const toggle = document.getElementById('navToggle');
